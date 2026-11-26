@@ -285,6 +285,15 @@ export default function ClientWork() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.15}>
+          <a
+            href="#contact-engage"
+            className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] text-white/50 hover:text-violet-light transition-colors duration-200"
+          >
+            How I engage <span aria-hidden="true">↗</span>
+          </a>
+        </Reveal>
       </div>
     </section>
   )

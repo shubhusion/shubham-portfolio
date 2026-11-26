@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -6,6 +6,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [progress, setProgress] = useState(0)
+  const prefersReducedMotion = useReducedMotion()
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
@@ -105,8 +106,12 @@ export default function Nav() {
           <div className="overflow-hidden flex-1">
             <motion.div
               className="flex whitespace-nowrap"
-              animate={{ x: ['0%', '-50%'] }}
-              transition={{ duration: 28, ease: 'linear', repeat: Infinity }}
+              animate={prefersReducedMotion ? undefined : { x: ['0%', '-50%'] }}
+              transition={
+                prefersReducedMotion
+                  ? undefined
+                  : { duration: 28, ease: 'linear', repeat: Infinity }
+              }
             >
               {[0, 1].map((i) => (
                 <span
@@ -171,7 +176,7 @@ export default function Nav() {
           </a>
           <a
             href="mailto:shubham27.sharma03@gmail.com"
-            className="hidden md:flex items-center font-display text-[13px] font-semibold px-5 py-2 rounded-full bg-violet text-white hover:bg-violet/80 transition-colors duration-300"
+            className="hidden md:flex items-center font-display text-[13px] font-semibold px-5 py-2 rounded-full bg-[#6D28D9] text-white hover:bg-[#5B21B6] transition-colors duration-300"
           >
             Hire me
           </a>
@@ -246,7 +251,7 @@ export default function Nav() {
               <a
                 href="mailto:shubham27.sharma03@gmail.com"
                 onClick={close}
-                className="px-8 py-3 rounded-full bg-violet text-white font-display font-semibold"
+                className="px-8 py-3 rounded-full bg-[#6D28D9] text-white font-display font-semibold"
               >
                 Hire me
               </a>

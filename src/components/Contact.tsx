@@ -37,6 +37,24 @@ const links: ContactLink[] = [
   },
 ]
 
+const engagements = [
+  {
+    n: '01',
+    title: 'First 30 minutes',
+    body: 'We map the problem, constraints and success criteria. I sketch the approach and we decide together whether it’s a fit. No prep needed.',
+  },
+  {
+    n: '02',
+    title: 'Typical timeline',
+    body: 'A focused build or advisory sprint, usually 2–6 weeks, with weekly check-ins, async updates and a clear stop point.',
+  },
+  {
+    n: '03',
+    title: 'Deliverables',
+    body: 'Working code or a written recommendation, short architecture/decision notes, runbook steps and a handover walkthrough.',
+  },
+]
+
 export default function Contact() {
   return (
     <section
@@ -52,7 +70,7 @@ export default function Contact() {
           >
             {/* Ambient glow */}
             <div
-              className="absolute pointer-events-none"
+              className="ambient-glow absolute pointer-events-none"
               style={{
                 width: 600,
                 height: 600,
@@ -65,7 +83,7 @@ export default function Contact() {
               }}
             />
             <div
-              className="absolute pointer-events-none"
+              className="ambient-glow absolute pointer-events-none"
               style={{
                 width: 400,
                 height: 400,
@@ -176,6 +194,38 @@ export default function Contact() {
                   </motion.a>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div id="contact-engage" className="mt-10">
+            <Reveal>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-4 h-px bg-violet-light" />
+                <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-violet-light">
+                  How I engage
+                </span>
+              </div>
+            </Reveal>
+            <div
+              className="grid grid-cols-1 md:grid-cols-3 gap-px rounded-2xl overflow-hidden"
+              style={{
+                border: '1px solid rgba(124,58,237,0.1)',
+                background: 'rgba(124,58,237,0.06)',
+              }}
+            >
+              {engagements.map((e, i) => (
+                <Reveal key={e.n} delay={0.05 * i}>
+                  <div className="p-6 h-full" style={{ background: 'rgba(10,10,15,1)' }}>
+                    <div className="font-mono text-[10px] text-violet-light mb-3">{e.n}</div>
+                    <div className="font-display font-semibold text-white text-[14px] leading-snug mb-2.5">
+                      {e.title}
+                    </div>
+                    <p className="text-[12.5px] text-white/50 leading-relaxed font-light">
+                      {e.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </Reveal>

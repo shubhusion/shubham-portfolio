@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import ParticleField from './ParticleField'
 
@@ -10,10 +10,16 @@ const command = [
 ]
 
 function TypewriterLine({ text, delay }: { text: string; delay: number }) {
-  const [displayed, setDisplayed] = useState('')
-  const [done, setDone] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+  const [displayed, setDisplayed] = useState(prefersReducedMotion ? text : '')
+  const [done, setDone] = useState(Boolean(prefersReducedMotion))
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayed(text)
+      setDone(true)
+      return
+    }
     let interval: ReturnType<typeof setInterval> | undefined
     const timer = setTimeout(() => {
       let i = 0
@@ -31,7 +37,7 @@ function TypewriterLine({ text, delay }: { text: string; delay: number }) {
       clearTimeout(timer)
       clearInterval(interval)
     }
-  }, [text, delay])
+  }, [text, delay, prefersReducedMotion])
 
   return (
     <>
@@ -46,6 +52,7 @@ function TypewriterLine({ text, delay }: { text: string; delay: number }) {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
+  const prefersReducedMotion = useReducedMotion()
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 600], [0, 120])
   const opacity = useTransform(scrollY, [0, 400], [1, 0])
@@ -70,7 +77,7 @@ export default function Hero() {
 
       {/* Ambient glow */}
       <div
-        className="absolute pointer-events-none"
+        className="ambient-glow absolute pointer-events-none"
         style={{
           width: 700,
           height: 700,
@@ -83,7 +90,7 @@ export default function Hero() {
         }}
       />
       <div
-        className="absolute pointer-events-none"
+        className="ambient-glow absolute pointer-events-none"
         style={{
           width: 400,
           height: 400,
@@ -105,7 +112,8 @@ export default function Hero() {
       `}</style>
 
       <motion.div
-        style={{ y, opacity }}
+        data-hero-motion=""
+        style={prefersReducedMotion ? undefined : { y, opacity }}
         className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12"
       >
         <motion.div variants={container} initial="hidden" animate="show">
@@ -245,8 +253,12 @@ export default function Hero() {
           Scroll
         </span>
         <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
+          transition={
+            prefersReducedMotion
+              ? undefined
+              : { duration: 1.5, repeat: Infinity, ease: 'easeInOut' }
+          }
           className="w-4 h-4 border-r border-b border-white/30 rotate-45"
         />
       </motion.div>
