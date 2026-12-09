@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import About from './components/About'
 import Achievements from './components/Achievements'
 import ClientWork from './components/ClientWork'
@@ -36,6 +37,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Analytics />
     </div>
   )
 }

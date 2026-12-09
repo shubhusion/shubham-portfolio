@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { motion } from 'framer-motion'
 import Cursor from '../components/Cursor'
 import Footer from '../components/Footer'
@@ -28,6 +29,7 @@ export default function PrentlinePage() {
         <PrentlineCaseStudy />
       </main>
       <Footer />
+      <Analytics />
     </div>
   )
 }

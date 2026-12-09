@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { motion } from 'framer-motion'
 import AarthikSetuCaseStudy from '../components/AarthikSetuCaseStudy'
 import Cursor from '../components/Cursor'
@@ -28,6 +29,7 @@ export default function AarthikSetuPage() {
         <AarthikSetuCaseStudy />
       </main>
       <Footer />
+      <Analytics />
     </div>
   )
 }
