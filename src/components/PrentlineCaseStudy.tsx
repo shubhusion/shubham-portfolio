@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import ArchifyEmbed from './ArchifyEmbed'
+import PrentlineDeck from './PrentlineDeck'
 import Reveal from './Reveal'
 
 const services = [
@@ -412,6 +413,8 @@ export default function PrentlineCaseStudy() {
             ))}
           </div>
         </Reveal>
+
+        <PrentlineDeck />
       </div>
     </section>
   )

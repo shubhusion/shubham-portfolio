@@ -38,6 +38,10 @@ This site is prerendered at build time, so every page below is readable without 
 - [Lumen Slate](https://shubham-portfolio-pink-five.vercel.app/lumenslate) — agentic assessment for classrooms.
 - [Aarthik Setu](https://shubham-portfolio-pink-five.vercel.app/aarthik-setu) — GenAI credit platform for MSMEs.
 
+## Presentations
+
+- [Prentline — Hare&Tortoise Startup Buildathon deck (India, 2026)](https://shubham-portfolio-pink-five.vercel.app/decks/prentline-buildathon.pdf) — 7 slides, PDF, 573 KB. The shop-floor problem, the four-part product response, the live architecture and the Google AI stack. View-only Google Slides version: [docs.google.com/presentation/d/1GEVJ8KWo4r5BhVn3nEGL8wgIJU-IrvRQQonEei75TtI/present](https://docs.google.com/presentation/d/1GEVJ8KWo4r5BhVn3nEGL8wgIJU-IrvRQQonEei75TtI/present).
+
 ## Client work
 
 9 products across 5 clients — 8 live, 1 invite-only beta. The Client Work section covers Roothscale, Okuvu, KEEL Platform, GoldenSpear, Rapid Waste Asset Management (RwAM), Safeed's Auto Transport, TransportVibe, Broadway Auto Transport and Trustline Carriers. The four Transportvibes sites include GitHub Actions CI/CD, VPS deployment, GoHighLevel CRM integration and Google Analytics. See [Client Work](https://shubham-portfolio-pink-five.vercel.app/#client-work).
