@@ -67,9 +67,9 @@ const projects: Project[] = [
     ],
     link: '/prentline',
     media: {
-      desktop: '/media/prentline/poster.webp',
-      w: 1280,
-      h: 766,
+      desktop: '/images/og/prentline.jpg',
+      w: 1200,
+      h: 630,
     },
   },
   {
