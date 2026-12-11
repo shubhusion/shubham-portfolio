@@ -10,9 +10,10 @@ const command = [
 ]
 
 function TypewriterLine({ text, delay }: { text: string; delay: number }) {
+  const isServer = typeof window === 'undefined'
   const prefersReducedMotion = useReducedMotion()
-  const [displayed, setDisplayed] = useState(prefersReducedMotion ? text : '')
-  const [done, setDone] = useState(Boolean(prefersReducedMotion))
+  const [displayed, setDisplayed] = useState(prefersReducedMotion || isServer ? text : '')
+  const [done, setDone] = useState(Boolean(prefersReducedMotion || isServer))
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -52,6 +53,7 @@ function TypewriterLine({ text, delay }: { text: string; delay: number }) {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
+  const isServer = typeof window === 'undefined'
   const prefersReducedMotion = useReducedMotion()
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 600], [0, 120])
@@ -116,7 +118,7 @@ export default function Hero() {
         style={prefersReducedMotion ? undefined : { y, opacity }}
         className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12"
       >
-        <motion.div variants={container} initial="hidden" animate="show">
+        <motion.div variants={container} initial={isServer ? false : 'hidden'} animate="show">
           {/* Eyebrow */}
           <motion.div variants={item} className="flex items-center gap-3 mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80] animate-pulse" />
@@ -215,7 +217,7 @@ export default function Hero() {
 
         {/* Stats row */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={isServer ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mt-20 pt-8 grid grid-cols-2 md:grid-cols-4 gap-px"

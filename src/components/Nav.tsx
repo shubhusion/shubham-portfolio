@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getCurrentPath } from '../current-path'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -11,8 +12,8 @@ export default function Nav() {
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   // On sub-pages (e.g. /prentline) section anchors must point back to the homepage
-  const isHome =
-    window.location.pathname === '/' || window.location.pathname.endsWith('/index.html')
+  const pathname = getCurrentPath()
+  const isHome = pathname === '/' || pathname.endsWith('/index.html')
   const prefix = isHome ? '' : '/'
   const links = [
     { label: 'About', href: `${prefix}#about` },

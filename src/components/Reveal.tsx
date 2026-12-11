@@ -13,7 +13,9 @@ export default function Reveal({ children, delay = 0, y = 28, className = '' }: 
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -60px 0px' })
 
-  if (prefersReducedMotion) {
+  // On the server, render the final visible state so crawlers and no-JS visitors
+  // can read the content. The client still gets the animated version.
+  if (prefersReducedMotion || typeof window === 'undefined') {
     return <div className={className}>{children}</div>
   }
 

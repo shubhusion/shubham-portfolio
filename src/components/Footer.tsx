@@ -1,7 +1,9 @@
+import { getCurrentPath } from '../current-path'
+
 export default function Footer() {
   // On sub-pages (e.g. /prentline) section anchors must point back to the homepage
-  const isHome =
-    window.location.pathname === '/' || window.location.pathname.endsWith('/index.html')
+  const pathname = getCurrentPath()
+  const isHome = pathname === '/' || pathname.endsWith('/index.html')
   const prefix = isHome ? '' : '/'
   return (
     <footer

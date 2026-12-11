@@ -6,6 +6,7 @@
     <title>Shubham Sharma — Full Stack & AI Engineer</title>
     <meta name="description" content="Full Stack & AI Engineer. Google GenAI Exchange Hackathon Winner 2024. Building production-grade AI systems and distributed platforms." />
     <link rel="canonical" href="https://shubham-portfolio-pink-five.vercel.app/" />
+    <link rel="llms" href="/llms.txt" />
     <meta name="theme-color" content="#0A0A0F" />
     <meta property="og:site_name" content="Shubham Sharma — Portfolio" />
     <meta name="twitter:site" content="@shubhusion" />
@@ -23,19 +24,166 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Shubham Sharma",
-  "url": "https://shubham-portfolio-pink-five.vercel.app/",
-  "image": "https://shubham-portfolio-pink-five.vercel.app/images/og/home.jpg",
-  "jobTitle": "Full Stack & AI Engineer",
-  "description": "Full Stack & AI Engineer building production-grade AI systems, distributed platforms, and GenAI products. Google GenAI Exchange Hackathon Winner 2024. Open to full-time Founding Engineer / AI Engineer roles.",
-  "knowsAbout": ["Full Stack Development", "AI / GenAI", "Distributed Systems", "Golang", "Python", "TypeScript", "React", "Flutter", "Vertex AI", "Google Cloud", "AWS", "PostgreSQL", "Redis"],
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "IIT Madras" },
-    { "@type": "CollegeOrUniversity", "name": "Jaypee Institute of Information Technology" }
-  ],
-  "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "B.S. in Data Science and Applications" },
-  "worksFor": { "@type": "Organization", "name": "Independent Practice" }
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://shubham-portfolio-pink-five.vercel.app/#person",
+      "name": "Shubham Sharma",
+      "url": "https://shubham-portfolio-pink-five.vercel.app/",
+      "image": "https://shubham-portfolio-pink-five.vercel.app/images/shubham-headshot.webp",
+      "jobTitle": "Full Stack & AI Engineer",
+      "description": "Full Stack & AI Engineer building production-grade AI systems, distributed platforms, and GenAI products. Google GenAI Exchange Hackathon Winner 2024. Open to full-time Founding Engineer / AI Engineer roles.",
+      "email": "shubham27.sharma03@gmail.com",
+      "sameAs": [
+        "https://github.com/shubhusion",
+        "https://linkedin.com/in/shubhusion",
+        "https://x.com/shubhusion"
+      ],
+      "knowsAbout": ["Full Stack Development", "AI / GenAI", "Distributed Systems", "Golang", "Python", "TypeScript", "React", "Flutter", "Vertex AI", "Google Cloud", "AWS", "PostgreSQL", "Redis"],
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "IIT Madras" },
+        { "@type": "CollegeOrUniversity", "name": "Jaypee Institute of Information Technology" }
+      ],
+      "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "B.S. in Data Science and Applications" },
+      "worksFor": { "@type": "Organization", "name": "Independent Practice" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Ghaziabad", "addressCountry": "IN" },
+      "award": [
+        "Google GenAI Exchange Hackathon — 1st place, Fintech Track (2024)",
+        "IIT Madras GenAI Hackathon — 3rd prize",
+        "UnityHack Open Source Bounties — recipient 2024 & 2025"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shubham-portfolio-pink-five.vercel.app/#website",
+      "url": "https://shubham-portfolio-pink-five.vercel.app/",
+      "name": "Shubham Sharma — Portfolio",
+      "publisher": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://shubham-portfolio-pink-five.vercel.app/#profile",
+      "url": "https://shubham-portfolio-pink-five.vercel.app/",
+      "name": "Shubham Sharma — Full Stack & AI Engineer",
+      "mainEntity": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" },
+      "isPartOf": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#website" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Projects",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Roothscale — Constituency War Room OS",
+            "description": "Constituency war room OS with role-scoped CRUD across six data domains and a Social & News Intelligence pipeline.",
+            "url": "https://roothscale-web.azurewebsites.net/",
+            "keywords": "GovTech, AI, NestJS, Next.js, PostgreSQL",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Prentline — AI Hands-Free Training Platform",
+            "description": "Five-service AI training SaaS with Gemini Live, a deterministic Go state machine, L1–L5 hints and a live supervisor command center.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/prentline",
+            "keywords": "Gemini Live, Go, Flutter Web, FastAPI, WebSocket",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "LinkedIn Lead Discovery Platform",
+            "description": "Chrome Extension and backend for LinkedIn lead discovery, ICP scoring, Cloud Run/Pub/Sub and Vertex AI content.",
+            "url": "https://usekeel.in",
+            "keywords": "Chrome Extension, Cloud Run, Pub/Sub, Vertex AI, Python",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "GoldenSpear — Deep Web Intelligence",
+            "description": "Distributed OSINT investigation platform with identity resolution, SSE tracking and crawler orchestration across 6+ sources.",
+            "url": "https://s2t.ai/goldenspear-deep-webint.html",
+            "keywords": "OSINT, Python, PostgreSQL, SSE, distributed systems",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Karum — Retail Expansion Agent",
+            "description": "Agentic retail expansion planner using Qloo cultural fit, Gemini menu audits and Google Maps routing.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/karum",
+            "keywords": "Agentic AI, Qloo, Gemini, Google Maps, Flutter Web",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Maintix — Multi-Property Maintenance Platform",
+            "description": "Multi-property maintenance platform with a six-state workflow, property-scoped RBAC and optimistic concurrency.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/maintix",
+            "keywords": "Next.js, NestJS, Prisma, PostgreSQL, Turborepo",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "AI Ordering Platform",
+            "description": "Microservice ordering platform and AI nutrition tracker; 10K+ orders/month at 99.95% uptime.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/#projects",
+            "keywords": "Golang, Flutter, AWS ECS, microservices",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Lumen Slate",
+            "description": "Agentic AI teaching assistant for auto-assessment, per-student feedback and progress reports.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/lumenslate",
+            "keywords": "Gemini, Google ADK, Go, Flutter, gRPC",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Aarthik Setu",
+            "description": "GenAI credit platform for MSMEs with cash-flow assessment, voice-to-text and OCEN rails.",
+            "url": "https://shubham-portfolio-pink-five.vercel.app/aarthik-setu",
+            "keywords": "GenAI, Fintech, Flutter, Golang, OCEN",
+            "creator": { "@id": "https://shubham-portfolio-pink-five.vercel.app/#person" }
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
