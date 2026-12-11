@@ -32,74 +32,6 @@ type Client = {
 const clients: Client[] = [
   {
     num: '01',
-    client: 'Transportvibes',
-    name: "Safeed's Auto Transport",
-    url: 'safeedsautotransport.com',
-    link: 'https://safeedsautotransport.com',
-    highlights: [
-      'GoHighLevel CRM integration for lead capture',
-      'Google Analytics for conversion tracking',
-      'Custom REST APIs for internal integrations',
-    ],
-    tags: ['Frontend', 'REST APIs', 'VPS Deploy', 'GoHighLevel'],
-    media: {
-      desktop: '/images/projects/safeeds-auto-transport/desktop.webp',
-      mobile: '/images/projects/safeeds-auto-transport/mobile.webp',
-    },
-  },
-  {
-    num: '02',
-    client: 'Transportvibes',
-    name: 'TransportVibe',
-    url: 'transportvibe.com',
-    link: 'https://transportvibe.com',
-    highlights: [
-      'GitHub Actions CI/CD for automatic deployments',
-      'Secrets management and environment isolation',
-      'Full-stack frontend + backend API layer',
-    ],
-    tags: ['Frontend', 'GitHub Actions', 'CI/CD', 'Backend APIs'],
-    media: {
-      desktop: '/images/projects/transportvibe/desktop.webp',
-      mobile: '/images/projects/transportvibe/mobile.webp',
-    },
-  },
-  {
-    num: '03',
-    client: 'Transportvibes',
-    name: 'Broadway Auto Transport',
-    url: 'broadwayautotransport.com',
-    link: 'https://broadwayautotransport.com',
-    highlights: [
-      'Full VPS provisioning and environment config',
-      'Third-party API integrations',
-      'Google Analytics for data-driven decisions',
-    ],
-    tags: ['Frontend', 'VPS', 'REST APIs', 'Analytics'],
-    media: {
-      desktop: '/images/projects/broadway-auto-transport/desktop.webp',
-      mobile: '/images/projects/broadway-auto-transport/mobile.webp',
-    },
-  },
-  {
-    num: '04',
-    client: 'Transportvibes',
-    name: 'Trustline Carriers',
-    url: 'trustlinecarriers.com',
-    link: 'https://trustlinecarriers.com',
-    highlights: [
-      'Repository migration to GitHub with access control',
-      'GoHighLevel CRM for lead management',
-      'API stability and scalable deployment',
-    ],
-    tags: ['Frontend', 'GoHighLevel', 'GitHub', 'VPS Deploy'],
-    media: {
-      desktop: '/images/projects/trustline-carriers/desktop.webp',
-      mobile: '/images/projects/trustline-carriers/mobile.webp',
-    },
-  },
-  {
-    num: '05',
     client: 'Reclevo · Full Stack & AI',
     name: 'Roothscale — Constituency War Room OS',
     url: 'roothscale-web.azurewebsites.net',
@@ -118,63 +50,7 @@ const clients: Client[] = [
     wide: true,
   },
   {
-    num: '06',
-    client: 'Reclevo · Technical Consultant',
-    name: 'Rapid Waste Asset Management (RwAM)',
-    url: 'reclevo.in/products/rwam',
-    link: 'https://www.reclevo.in/products/rwam',
-    highlights: [
-      'Defined scalable architecture across frontend, backend, and cloud',
-      'Advised on speed-vs-scalability trade-offs',
-      'Established long-term engineering direction',
-    ],
-    tags: ['Architecture Advisory', 'System Design', 'Technical Consulting'],
-    media: {
-      desktop: '/images/projects/rwam/desktop.webp',
-      mobile: '/images/projects/rwam/mobile.webp',
-    },
-    wide: true,
-  },
-  {
-    num: '07',
-    client: 'KEEL · AI Architect & Full Stack',
-    name: 'KEEL Platform',
-    url: 'usekeel.in',
-    link: 'https://usekeel.in',
-    highlights: [
-      'Chrome Extension for LinkedIn Lead Discovery',
-      'Multi-platform content engine with Vertex AI',
-      'Eliminated ~66% duplicate LLM token usage',
-      '50 backend tests passing end-to-end',
-    ],
-    tags: ['Chrome Extension', 'Cloud Run', 'Pub/Sub', 'Vertex AI', 'Python'],
-    media: {
-      desktop: '/images/projects/keel/desktop.webp',
-      mobile: '/images/projects/keel/mobile.webp',
-    },
-    wide: true,
-  },
-  {
-    num: '08',
-    client: 'S2T AI · Full Stack Engineer',
-    name: 'GoldenSpear — Deep Web Intelligence',
-    url: 's2t.ai/goldenspear-deep-webint.html',
-    link: 'https://s2t.ai/goldenspear-deep-webint.html',
-    highlights: [
-      'Distributed OSINT investigation platform',
-      'Identity-resolution pipelines across 6+ sources',
-      'SSE real-time tracking — 40% wait time reduction',
-      '10K+ records per search processed reliably',
-    ],
-    tags: ['Python', 'PostgreSQL', 'React.js', 'SSE', 'Distributed Systems'],
-    media: {
-      desktop: '/images/projects/goldenspear/desktop.webp',
-      mobile: '/images/projects/goldenspear/mobile.webp',
-    },
-    wide: true,
-  },
-  {
-    num: '09',
+    num: '02',
     client: 'Suvok Systems LLP · Senior Engineer',
     name: 'Okuvu — AI Mental Wellness Companion',
     url: 'okuvu.in',
@@ -195,6 +71,130 @@ const clients: Client[] = [
     caseStudy: '/okuvu',
     status: { label: 'Beta', tone: 'beta' },
     wide: true,
+  },
+  {
+    num: '03',
+    client: 'KEEL · AI Architect & Full Stack',
+    name: 'KEEL Platform',
+    url: 'usekeel.in',
+    link: 'https://usekeel.in',
+    highlights: [
+      'Chrome Extension for LinkedIn Lead Discovery',
+      'Multi-platform content engine with Vertex AI',
+      'Eliminated ~66% duplicate LLM token usage',
+      '50 backend tests passing end-to-end',
+    ],
+    tags: ['Chrome Extension', 'Cloud Run', 'Pub/Sub', 'Vertex AI', 'Python'],
+    media: {
+      desktop: '/images/projects/keel/desktop.webp',
+      mobile: '/images/projects/keel/mobile.webp',
+    },
+    wide: true,
+  },
+  {
+    num: '04',
+    client: 'S2T AI · Full Stack Engineer',
+    name: 'GoldenSpear — Deep Web Intelligence',
+    url: 's2t.ai/goldenspear-deep-webint.html',
+    link: 'https://s2t.ai/goldenspear-deep-webint.html',
+    highlights: [
+      'Distributed OSINT investigation platform',
+      'Identity-resolution pipelines across 6+ sources',
+      'SSE real-time tracking — 40% wait time reduction',
+      '10K+ records per search processed reliably',
+    ],
+    tags: ['Python', 'PostgreSQL', 'React.js', 'SSE', 'Distributed Systems'],
+    media: {
+      desktop: '/images/projects/goldenspear/desktop.webp',
+      mobile: '/images/projects/goldenspear/mobile.webp',
+    },
+    wide: true,
+  },
+  {
+    num: '05',
+    client: 'Reclevo · Technical Consultant',
+    name: 'Rapid Waste Asset Management (RwAM)',
+    url: 'reclevo.in/products/rwam',
+    link: 'https://www.reclevo.in/products/rwam',
+    highlights: [
+      'Defined scalable architecture across frontend, backend, and cloud',
+      'Advised on speed-vs-scalability trade-offs',
+      'Established long-term engineering direction',
+    ],
+    tags: ['Architecture Advisory', 'System Design', 'Technical Consulting'],
+    media: {
+      desktop: '/images/projects/rwam/desktop.webp',
+      mobile: '/images/projects/rwam/mobile.webp',
+    },
+    wide: true,
+  },
+  {
+    num: '06',
+    client: 'Transportvibes',
+    name: "Safeed's Auto Transport",
+    url: 'safeedsautotransport.com',
+    link: 'https://safeedsautotransport.com',
+    highlights: [
+      'GoHighLevel CRM integration for lead capture',
+      'Google Analytics for conversion tracking',
+      'Custom REST APIs for internal integrations',
+    ],
+    tags: ['Frontend', 'REST APIs', 'VPS Deploy', 'GoHighLevel'],
+    media: {
+      desktop: '/images/projects/safeeds-auto-transport/desktop.webp',
+      mobile: '/images/projects/safeeds-auto-transport/mobile.webp',
+    },
+  },
+  {
+    num: '07',
+    client: 'Transportvibes',
+    name: 'TransportVibe',
+    url: 'transportvibe.com',
+    link: 'https://transportvibe.com',
+    highlights: [
+      'GitHub Actions CI/CD for automatic deployments',
+      'Secrets management and environment isolation',
+      'Full-stack frontend + backend API layer',
+    ],
+    tags: ['Frontend', 'GitHub Actions', 'CI/CD', 'Backend APIs'],
+    media: {
+      desktop: '/images/projects/transportvibe/desktop.webp',
+      mobile: '/images/projects/transportvibe/mobile.webp',
+    },
+  },
+  {
+    num: '08',
+    client: 'Transportvibes',
+    name: 'Broadway Auto Transport',
+    url: 'broadwayautotransport.com',
+    link: 'https://broadwayautotransport.com',
+    highlights: [
+      'Full VPS provisioning and environment config',
+      'Third-party API integrations',
+      'Google Analytics for data-driven decisions',
+    ],
+    tags: ['Frontend', 'VPS', 'REST APIs', 'Analytics'],
+    media: {
+      desktop: '/images/projects/broadway-auto-transport/desktop.webp',
+      mobile: '/images/projects/broadway-auto-transport/mobile.webp',
+    },
+  },
+  {
+    num: '09',
+    client: 'Transportvibes',
+    name: 'Trustline Carriers',
+    url: 'trustlinecarriers.com',
+    link: 'https://trustlinecarriers.com',
+    highlights: [
+      'Repository migration to GitHub with access control',
+      'GoHighLevel CRM for lead management',
+      'API stability and scalable deployment',
+    ],
+    tags: ['Frontend', 'GoHighLevel', 'GitHub', 'VPS Deploy'],
+    media: {
+      desktop: '/images/projects/trustline-carriers/desktop.webp',
+      mobile: '/images/projects/trustline-carriers/mobile.webp',
+    },
   },
 ]
 
@@ -257,23 +257,12 @@ export default function ClientWork() {
           </div>
         </Reveal>
 
-        {/* 2-col narrow cards */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-px mb-px"
-          style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.08)' }}
-        >
-          {narrow.map((c, i) => (
-            <Reveal key={i} delay={0.05 * i}>
-              <ClientCard {...c} />
-            </Reveal>
-          ))}
-        </div>
-
         {/* Full-width wide cards */}
         <div
           className="flex flex-col gap-px"
           style={{
             background: 'rgba(124,58,237,0.08)',
+            borderTop: '1px solid rgba(124,58,237,0.08)',
             borderLeft: '1px solid rgba(124,58,237,0.08)',
             borderRight: '1px solid rgba(124,58,237,0.08)',
             borderBottom: '1px solid rgba(124,58,237,0.08)',
@@ -282,6 +271,23 @@ export default function ClientWork() {
           {wide.map((c, i) => (
             <Reveal key={i} delay={0.1}>
               <ClientCard {...c} fullWidth />
+            </Reveal>
+          ))}
+        </div>
+
+        {/* 2-col narrow cards */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 gap-px"
+          style={{
+            background: 'rgba(124,58,237,0.08)',
+            borderLeft: '1px solid rgba(124,58,237,0.08)',
+            borderRight: '1px solid rgba(124,58,237,0.08)',
+            borderBottom: '1px solid rgba(124,58,237,0.08)',
+          }}
+        >
+          {narrow.map((c, i) => (
+            <Reveal key={i} delay={0.05 * i}>
+              <ClientCard {...c} />
             </Reveal>
           ))}
         </div>

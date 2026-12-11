@@ -9,7 +9,6 @@ import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import Nav from './components/Nav'
-import PrentlineTeaser from './components/PrentlineTeaser'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
 
@@ -30,7 +29,6 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
-        <PrentlineTeaser />
         <ClientWork />
         <Skills />
         <Achievements />

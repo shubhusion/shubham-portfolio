@@ -22,35 +22,14 @@ type Project = {
   metrics: ProjectMetric[]
   tags: string[]
   link: string
+  live?: string
   media: ProjectMedia | null
 }
 
 const projects: Project[] = [
   {
     num: '01',
-    cat: 'Multimodal AI · Realtime · Multi-Tenant SaaS',
-    name: 'Prentline — AI Hands-Free Training Platform',
-    client: 'Personal Project · 2026',
-    span: 'lg:col-span-12',
-    desc: 'Five-service SaaS that turns SOPs into live AI-coached training sessions — Gemini Live (voice + video over WebSocket) watches the workspace while a deterministic 683-line Go state machine owns step tracking, L1–L5 hint escalation and destructive-step gating, then emits a computable scorecard. Supervisors get a live command center with shadow mode, one-click audio takeover and cohort error analytics.',
-    metrics: [
-      { v: '50K+', l: 'LOC across 5 services' },
-      { v: '82', l: 'Test files', green: true },
-    ],
-    tags: [
-      'Go · Gin',
-      'Flutter Web',
-      'Gemini Live API',
-      'PostgreSQL · Atlas',
-      'FastAPI',
-      'WebSocket',
-    ],
-    link: '/prentline',
-    media: null,
-  },
-  {
-    num: '02',
-    cat: 'GovTech · AI · Full Stack',
+    cat: 'Client · GovTech · AI · Full Stack',
     name: 'Roothscale — Constituency War Room OS',
     client: 'Reclevo · 2026',
     span: 'lg:col-span-12',
@@ -68,50 +47,37 @@ const projects: Project[] = [
     },
   },
   {
+    num: '02',
+    cat: 'Personal · Multimodal AI · Realtime · Multi-Tenant SaaS',
+    name: 'Prentline — AI Hands-Free Training Platform',
+    client: 'Personal Project · 2026',
+    span: 'lg:col-span-12',
+    desc: 'Five-service SaaS that turns SOPs into live AI-coached training sessions — Gemini Live (voice + video over WebSocket) watches the workspace while a deterministic 683-line Go state machine owns step tracking, L1–L5 hint escalation and destructive-step gating, then emits a computable scorecard. Supervisors get a live command center with shadow mode, one-click audio takeover and cohort error analytics.',
+    metrics: [
+      { v: '50K+', l: 'LOC across 5 services' },
+      { v: '82', l: 'Test files', green: true },
+    ],
+    tags: [
+      'Go · Gin',
+      'Flutter Web',
+      'Gemini Live API',
+      'PostgreSQL · Atlas',
+      'FastAPI',
+      'WebSocket',
+    ],
+    link: '/prentline',
+    media: {
+      desktop: '/media/prentline/poster.webp',
+      w: 1280,
+      h: 766,
+    },
+  },
+  {
     num: '03',
-    cat: 'Property Management · Workflow · Full Stack',
-    name: 'Maintix — Multi-Property Maintenance Platform',
-    client: 'Property Management Automation Challenge · 2026',
-    span: 'lg:col-span-12',
-    desc: 'Multi-property maintenance platform with one ticket at the centre — tenants report, managers assign and approve, technicians complete. A six-state workflow is enforced by a single transition table, backed by property-scoped RBAC, optimistic concurrency on every mutation and an append-only activity trail. Next.js 15 web app + NestJS/Prisma API in one Turborepo.',
-    metrics: [
-      { v: '6', l: 'Stage ticket workflow' },
-      { v: '43', l: 'Backend tests', green: true },
-    ],
-    tags: ['Next.js 15', 'NestJS', 'Prisma · PostgreSQL', 'TanStack Query', 'Turborepo'],
-    link: '/maintix',
-    media: {
-      desktop: '/images/projects/maintix/desktop.webp',
-      mobile: '/images/projects/maintix/mobile.webp',
-      url: 'maintix-web.vercel.app',
-    },
-  },
-  {
-    num: '04',
-    cat: 'Agentic AI · Cultural Taste · Hackathon',
-    name: 'Karum — Retail Expansion Agent',
-    client: 'Qloo Agentic Hackathon · 2026',
-    span: 'lg:col-span-12',
-    desc: 'Karum turns a brand and a city into a ranked field plan: which stores to pitch, where to open a pop-up, who to partner with, which doors to skip, and the driving route between them. Qloo ranks cultural fit, Gemini audits live menus through Google Search, and every number is labelled Qloo fact, Google fact, model inference or input.',
-    metrics: [
-      { v: '5', l: 'Connected repos' },
-      { v: '3', l: 'Scout modes', green: true },
-    ],
-    tags: ['Qloo', 'Gemini · Vertex AI', 'Google Maps', 'Flutter Web', 'Go', 'Python · gRPC'],
-    link: '/karum',
-    media: {
-      desktop: '/images/projects/karum/gallery-04.webp',
-      url: 'karum-512016.web.app',
-      w: 1800,
-      h: 928,
-    },
-  },
-  {
-    num: '05',
-    cat: 'AI · Automation · Chrome Extension',
+    cat: 'Client · AI · Automation · Chrome Extension',
     name: 'LinkedIn Lead Discovery Platform',
     client: 'KEEL — 2026',
-    span: 'lg:col-span-7',
+    span: 'lg:col-span-12',
     desc: 'Chrome Extension + backend for Sales Navigator scraping — full ICP scoring pipeline, Cloud Run + Pub/Sub task queue, multi-platform content engine with Vertex AI Imagen 3, 48-hour channel deduplication, and Playbooks feature end-to-end.',
     metrics: [
       { v: '~66%', l: 'LLM token reduction', green: true },
@@ -126,11 +92,11 @@ const projects: Project[] = [
     },
   },
   {
-    num: '06',
-    cat: 'Distributed · OSINT',
+    num: '04',
+    cat: 'Production · Distributed · OSINT',
     name: 'OSINT Investigation Platform',
     client: 'S2T AI · 2025–2026',
-    span: 'lg:col-span-5',
+    span: 'lg:col-span-12',
     desc: 'Profile-centric investigation system with identity-resolution pipelines, SSE real-time tracking, distributed crawler orchestration across 6+ data sources.',
     metrics: [
       { v: '10K+', l: 'Records/search' },
@@ -145,8 +111,49 @@ const projects: Project[] = [
     },
   },
   {
+    num: '05',
+    cat: 'Hackathon · Agentic AI · Cultural Taste',
+    name: 'Karum — Retail Expansion Agent',
+    client: 'Qloo Agentic Hackathon · 2026',
+    span: 'lg:col-span-7',
+    desc: 'Karum turns a brand and a city into a ranked field plan: which stores to pitch, where to open a pop-up, who to partner with, which doors to skip, and the driving route between them. Qloo ranks cultural fit, Gemini audits live menus through Google Search, and every number is labelled Qloo fact, Google fact, model inference or input.',
+    metrics: [
+      { v: '5', l: 'Connected repos' },
+      { v: '3', l: 'Scout modes', green: true },
+    ],
+    tags: ['Qloo', 'Gemini · Vertex AI', 'Google Maps', 'Flutter Web', 'Go', 'Python · gRPC'],
+    link: '/karum',
+    live: 'https://karum-512016.web.app',
+    media: {
+      desktop: '/images/projects/karum/gallery-04.webp',
+      url: 'karum-512016.web.app',
+      w: 1800,
+      h: 928,
+    },
+  },
+  {
+    num: '06',
+    cat: 'Challenge · Property Management · Workflow · Full Stack',
+    name: 'Maintix — Multi-Property Maintenance Platform',
+    client: 'Property Management Automation Challenge · 2026',
+    span: 'lg:col-span-5',
+    desc: 'Multi-property maintenance platform with one ticket at the centre — tenants report, managers assign and approve, technicians complete. A six-state workflow is enforced by a single transition table, backed by property-scoped RBAC, optimistic concurrency on every mutation and an append-only activity trail. Next.js 15 web app + NestJS/Prisma API in one Turborepo.',
+    metrics: [
+      { v: '6', l: 'Stage ticket workflow' },
+      { v: '43', l: 'Backend tests', green: true },
+    ],
+    tags: ['Next.js 15', 'NestJS', 'Prisma · PostgreSQL', 'TanStack Query', 'Turborepo'],
+    link: '/maintix',
+    live: 'https://maintix-web.vercel.app',
+    media: {
+      desktop: '/images/projects/maintix/desktop.webp',
+      mobile: '/images/projects/maintix/mobile.webp',
+      url: 'maintix-web.vercel.app',
+    },
+  },
+  {
     num: '07',
-    cat: 'Full Stack · AI · Production',
+    cat: 'Production · Full Stack · AI',
     name: 'AI Ordering Platform',
     client: 'Platelink.ai · 2024–2025',
     span: 'lg:col-span-4',
@@ -161,7 +168,7 @@ const projects: Project[] = [
   },
   {
     num: '08',
-    cat: 'GenAI · RAG · Multi-Agent',
+    cat: 'Hackathon · GenAI · RAG · Multi-Agent',
     name: 'Lumen Slate',
     client: 'AI in Action Hackathon · 2025',
     span: 'lg:col-span-4',
@@ -169,11 +176,15 @@ const projects: Project[] = [
     metrics: [{ v: '40%', l: 'Teacher productivity ↑', green: true }],
     tags: ['Gemini · ADK', 'Flutter', 'Golang', 'gRPC'],
     link: '/lumenslate',
-    media: null,
+    media: {
+      desktop: '/images/projects/lumen-slate/gallery-01.webp',
+      w: 1800,
+      h: 946,
+    },
   },
   {
     num: '09',
-    cat: 'GenAI · Fintech · 🏆 Winner',
+    cat: 'Hackathon Winner · GenAI · Fintech',
     name: 'Aarthik Setu',
     client: 'Google GenAI Exchange Hackathon · 2024',
     span: 'lg:col-span-4',
@@ -181,7 +192,11 @@ const projects: Project[] = [
     metrics: [{ v: '30%', l: 'API response time ↓', green: true }],
     tags: ['Golang', 'Flutter · BLoC', 'Gemini', 'Firebase'],
     link: '/aarthik-setu',
-    media: null,
+    media: {
+      desktop: '/images/projects/aarthik-setu/gallery-01.webp',
+      w: 1800,
+      h: 960,
+    },
   },
 ]
 
@@ -209,7 +224,8 @@ export default function Projects() {
             Things I've <span className="text-gradient">built.</span>
           </h2>
           <p className="mt-3 text-[15px] text-white/55 font-light">
-            Production systems and AI products — each one shipped and running.
+            Production systems, client platforms and AI products — with the engineering decisions
+            behind each.
           </p>
         </Reveal>
       </div>
@@ -254,20 +270,43 @@ export default function Projects() {
                         {p.cat}
                       </div>
                     </div>
-                    {hasLink && (
-                      <motion.a
-                        href={p.link}
-                        target={isExternal ? '_blank' : undefined}
-                        rel={isExternal ? 'noopener noreferrer' : undefined}
-                        aria-label={`Open ${p.name}`}
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-white/50 flex-shrink-0"
-                        style={{ border: '1px solid rgba(255,255,255,0.08)' }}
-                        whileHover={{ borderColor: '#A78BFA', color: '#A78BFA', rotate: -45 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <span aria-hidden="true">↗</span>
-                      </motion.a>
-                    )}
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      {p.live && (
+                        <a
+                          href={p.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open the live ${p.name} demo`}
+                          className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-1.5 rounded-lg"
+                          style={{
+                            background: 'rgba(16,185,129,0.1)',
+                            color: '#10B981',
+                            border: '1px solid rgba(16,185,129,0.2)',
+                          }}
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full animate-pulse"
+                            style={{ background: '#10B981' }}
+                            aria-hidden="true"
+                          />
+                          Live <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                      {hasLink && (
+                        <motion.a
+                          href={p.link}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          aria-label={`Open ${p.name}`}
+                          className="w-9 h-9 rounded-full flex items-center justify-center text-white/50 flex-shrink-0"
+                          style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+                          whileHover={{ borderColor: '#A78BFA', color: '#A78BFA', rotate: -45 }}
+                          transition={{ duration: 0.25 }}
+                        >
+                          <span aria-hidden="true">↗</span>
+                        </motion.a>
+                      )}
+                    </div>
                   </div>
 
                   <div className="relative z-10">
