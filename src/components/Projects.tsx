@@ -188,7 +188,7 @@ const projects: Project[] = [
     name: 'Aarthik Setu',
     client: 'Google GenAI Exchange Hackathon · 2024',
     span: 'lg:col-span-4',
-    desc: 'GenAI credit platform connecting underserved MSMEs to lenders, investors and schemes like Mudra — AI-driven cash-flow assessment, voice-to-text applications and OCEN-standard rails. Won 1st place, Fintech Track, among 100+ teams.',
+    desc: 'GenAI credit platform connecting underserved MSMEs to lenders, investors and schemes like Mudra — AI-driven cash-flow assessment, voice-to-text applications and OCEN-shaped credit rails. Won 1st place, Fintech Track, among 100+ teams.',
     metrics: [{ v: '30%', l: 'API response time ↓', green: true }],
     tags: ['Golang', 'Flutter · BLoC', 'Gemini', 'Firebase'],
     link: '/aarthik-setu',

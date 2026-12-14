@@ -45,14 +45,14 @@ const platformFeatures = [
   'AI-driven credit assessment built on cash-flow signals, not just collateral',
   'Generative search over government schemes such as Mudra, with eligibility framing',
   'A financial-literacy assistant for first-time borrowers',
-  'OCEN-standard credit rails, implemented backend-side',
+  'OCEN-shaped by design — built while the standard itself was still landing',
   'A short-tenor, small-ticket focus — the segment traditional lenders underserve',
 ]
 
 const challenges = [
   {
-    title: 'Integrating a young OCEN framework',
-    body: 'The standardised credit rails were still evolving while we built. We worked with the repository maintainer directly, then implemented most of the OCEN-related features on the backend so the product could speak in standard lending terms.',
+    title: 'A standard that was still being written',
+    body: 'OCEN was the right vocabulary for this product — interoperable credit rails for exactly the borrower we were serving. But the specification was still moving, and the sandbox credentials a full integration needed never came through. So we modelled assessment and matching against our own data contract and kept the rails as an explicit seam, instead of claiming compliance we could not ship.',
   },
   {
     title: 'Voice capture, end to end',
@@ -64,32 +64,71 @@ const challenges = [
   },
   {
     title: 'Vector search with a cache strategy',
-    body: 'Scheme and literacy search needed to feel instant without burning a model call on every keystroke, so we designed caching around Google Vector Search instead of calling the model blindly.',
+    body: 'Scheme and literacy search needed to feel instant without burning a model call on every keystroke. Responses were cached in Redis in front of Google Vector Search instead of querying the model blind, and API response times came down about 30%.',
   },
   {
     title: 'CI/CD all the way to GKE',
     body: 'Google Cloud Build pipelines built the containers and rolled them to Google Kubernetes Engine — a merged change reached the cluster without anyone touching a shell.',
   },
   {
-    title: 'Redis in front of the hot paths',
-    body: 'Lending surfaces are read-heavy — schemes, eligibility, application status. Putting Redis in front of those paths is where the ~30% cut in API response times came from.',
+    title: 'A credit score you can explain',
+    body: 'A lending decision nobody can explain is not usable. The score blends two independent signals — ITR history weighted 0.6, bank-statement cash flow weighted 0.4 — then scales the blend onto an 850-point band. A lender gets a number and the reasoning behind it, not a black box.',
   },
 ]
 
 const stack = [
   { group: 'App', items: ['Flutter', 'BLoC'] },
-  { group: 'Backend', items: ['Golang', 'Redis'] },
+  { group: 'Backend', items: ['Golang', 'Gin', 'Redis', 'Firestore'] },
   { group: 'AI', items: ['Gemini', 'Google Vector Search'] },
   { group: 'Cloud', items: ['GCP', 'GKE', 'Docker', 'Cloud Build', 'Firebase', 'FCM'] },
-  { group: 'Rails', items: ['OCEN'] },
+  { group: 'Rails', items: ['OCEN · design target'] },
 ]
 
 const numbers = [
   { v: '1st', l: 'Fintech Track · 100+ teams' },
   { v: '30%', l: 'API response time ↓' },
   { v: '5', l: 'AI-driven features shipped' },
-  { v: '13', l: 'Technologies across the stack' },
+  { v: '15', l: 'Technologies across the stack' },
   { v: '4', l: 'Engineers — Team Hare&Tortoise' },
+]
+
+const ownership = [
+  {
+    area: 'server/controller/info_extraction',
+    role: 'Credit assessment · primary owner',
+    commits: '5 of 7 commits',
+    body: 'Two APIs: credit scoring that reads bank-statement and ITR documents out of Firestore by profile and application, and lender matching that hands that extracted profile to Gemini.',
+  },
+  {
+    area: 'server/controller/lenders',
+    role: 'Lender surface · primary owner',
+    commits: '3 of 4 commits',
+    body: 'Lender handlers and the matching service, including the FairMatch score returned alongside every recommendation.',
+  },
+  {
+    area: 'server/main.go',
+    role: 'Service wiring · largest contributor',
+    commits: '21 of 43 commits',
+    body: 'Gin routes, CORS, the Firestore client bootstrap and the handler registration that ties the whole API surface together.',
+  },
+  {
+    area: 'server/controller/schemes',
+    role: 'Scheme discovery · shared',
+    commits: '5 of 9 commits',
+    body: 'Scheme endpoints pairing Firestore lookups with the Gemini suggestion route. Varun led the prompt and suggestion side.',
+  },
+  {
+    area: 'server/dockerfile · docker-compose.yml',
+    role: 'Containerisation · sole author',
+    commits: '14 commits',
+    body: 'The service image and the compose stack, so the backend comes up with one command instead of a setup document.',
+  },
+  {
+    area: 'server/prompts',
+    role: 'Gemini prompts · contributor',
+    commits: '5 of 13 commits',
+    body: 'Prompt templates for extraction and matching, alongside Varun, who owned the prompt layer.',
+  },
 ]
 
 const links = [
@@ -138,8 +177,8 @@ export default function AarthikSetuCaseStudy() {
           <p className="mt-4 text-[15px] text-white/55 font-light max-w-3xl leading-relaxed">
             A GenAI-powered platform that connects underserved MSMEs to lenders, investors and
             government schemes like Mudra — AI-driven credit assessment, cash-flow-based lending and
-            standardised OCEN rails for short-tenor, small-ticket loans. Built in October 2024 at
-            the Google GenAI Exchange Hackathon 2024; 1st place, Fintech Track, among 100+ teams.
+            an OCEN-shaped data contract for short-tenor, small-ticket loans. Built in October 2024
+            at the Google GenAI Exchange Hackathon 2024; 1st place, Fintech Track, among 100+ teams.
           </p>
         </Reveal>
         <Reveal delay={0.15}>
@@ -322,6 +361,81 @@ export default function AarthikSetuCaseStudy() {
                       </li>
                     ))}
                   </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* My contribution */}
+        <div className="mt-24">
+          <Reveal delay={0.1}>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-4 h-px bg-violet-light" />
+              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-violet-light">
+                My Contribution
+              </span>
+            </div>
+            <h3
+              className="font-display font-bold tracking-[-0.03em] text-white mb-10"
+              style={{ fontSize: 'clamp(1.75rem,3.5vw,2.5rem)' }}
+            >
+              What I <span className="text-gradient">owned.</span>
+            </h3>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div
+              className="p-6 lg:p-8 rounded-xl mb-4"
+              style={{
+                background:
+                  'linear-gradient(135deg, rgba(124,58,237,0.14) 0%, rgba(96,165,250,0.05) 100%)',
+                border: '1px solid rgba(124,58,237,0.2)',
+              }}
+            >
+              <p className="text-[14px] text-white/70 leading-relaxed font-light">
+                Aarthik Setu was a four-person team. On the Go backend I was the top contributor —
+                80 of the last 100 commits to server/ — with primary ownership of the
+                credit-assessment and lender-matching APIs, the Gin service wiring and the
+                containerised stack. The Flutter app and the prompt layer were led by teammates.
+              </p>
+            </div>
+          </Reveal>
+
+          <div
+            className="rounded-2xl overflow-hidden"
+            style={{
+              border: '1px solid rgba(124,58,237,0.1)',
+              background: 'rgba(124,58,237,0.06)',
+            }}
+          >
+            {ownership.map((o, i) => (
+              <Reveal key={o.area} delay={0.04 * i}>
+                <div
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 p-6 lg:p-7"
+                  style={{
+                    background: 'rgba(10,10,15,1)',
+                    borderTop: i === 0 ? 'none' : '1px solid rgba(124,58,237,0.1)',
+                  }}
+                >
+                  <div className="lg:col-span-4">
+                    <div className="font-mono text-[11.5px] text-white/80">{o.area}</div>
+                    <div className="font-mono text-[9.5px] text-white/50 mt-1.5 tracking-wide">
+                      {o.role}
+                    </div>
+                    <div
+                      className="inline-flex mt-2 font-mono text-[9px] text-violet-light/80 px-1.5 py-0.5 rounded"
+                      style={{
+                        background: 'rgba(124,58,237,0.12)',
+                        border: '1px solid rgba(124,58,237,0.18)',
+                      }}
+                    >
+                      {o.commits}
+                    </div>
+                  </div>
+                  <p className="lg:col-span-8 text-[12.5px] text-white/50 leading-relaxed font-light">
+                    {o.body}
+                  </p>
                 </div>
               </Reveal>
             ))}
